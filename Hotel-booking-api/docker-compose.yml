@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: hotel_booking_api
+    ports:
+      - "3000:3000" # Map port 3000 của máy host vào port 3000 của container
+    env_file:
+      - .env
+    environment:
+      - PORT=3000
+      - DB_HOST=host.docker.internal # Trỏ ra máy host (máy tính của bạn)
+      - DB_USER=root
+      - DB_PASSWORD=
+      - DB_DATABASE=hotel_booking_db
+      - DB_PORT=3306
+    restart: always
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # Đảm bảo phân giải được địa chỉ máy host

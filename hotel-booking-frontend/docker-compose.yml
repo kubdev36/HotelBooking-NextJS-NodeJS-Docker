@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  frontend:
+    container_name: hotel-booking-frontend
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL}
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      # Dùng host.docker.internal cho SSR để container nhìn thấy máy host
+      - NEXT_PUBLIC_API_BASE_URL=http://host.docker.internal:3000/api
